@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+/* FONCTION POUR CALCULER LE TOTAL */
+function updateTotal() {
+  let total = 0;
+
+  document.querySelectorAll(".item").forEach(item => {
+    let price = parseFloat(item.querySelector(".price").innerText);
+    let quantity = parseInt(item.querySelector(".quantity").innerText);
+    total += price * quantity;
+  });
+
+  document.getElementById("total-price").innerText = total + " FCFA";
+}
+
+/* BOUTON */
+document.querySelectorAll(".plus").forEach(btn => {
+  btn.addEventListener("click", function () {
+    let quantityElement = this.parentElement.querySelector(".quantity");
+    quantityElement.innerText++;
+    updateTotal();
+  });
+});
+
+document.querySelectorAll(".minus").forEach(btn => {
+  btn.addEventListener("click", function () {
+    let quantityElement = this.parentElement.querySelector(".quantity");
+    if (quantityElement.innerText > 1) {
+      quantityElement.innerText--;
+      updateTotal();
+    }
+  });
+});
+
+/* SUPPRIMER UN ARTICLE */
+document.querySelectorAll(".delete").forEach(btn => {
+  btn.addEventListener("click", function () {
+    this.closest(".item").remove();
+    updateTotal();
+  });
+});
+
+/* AIMER UN ARTICLE (COEUR) */
+document.querySelectorAll(".like").forEach(heart => {
+  heart.addEventListener("click", function () {
+    this.classList.toggle("liked");
+  });
+});
+
+/* CALCUL INITIAL */
+updateTotal();
+</script>
+
+</body>
+</html>
